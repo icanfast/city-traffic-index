@@ -10,7 +10,7 @@ import requests
 from botocore.exceptions import BotoCoreError, ClientError
 from dotenv import load_dotenv
 
-from collect_weather import collect_belgrade_weather
+from collect_weather import collect_belgrade_probes, collect_belgrade_weather
 
 
 # Bounding boxes are west, south, east, north. Belgrade covers roughly 20 by 20 km.
@@ -120,6 +120,12 @@ def main():
         except Exception as error:
             # Preserve collection status so the archive keeps its existing behavior.
             print(f"::warning::Dashboard refresh failed ({type(error).__name__}).", file=sys.stderr)
+
+    if args.city is None:
+        try:
+            collect_belgrade_probes(s3, bucket)
+        except (requests.RequestException, BotoCoreError, ClientError, ValueError) as error:
+            print(f"::warning::Belgrade weather probes failed ({type(error).__name__}).", file=sys.stderr)
     return exit_code
 
 
