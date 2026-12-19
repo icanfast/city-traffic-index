@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 
-RUNTIME_SHA256 = "e1c5d5ff61aedfa27028d8b75973aeac1f7bcc825c6451e472624fe7ee0146f6"
+RUNTIME_SHA256 = "a8cb03cd8345b7290db4522ed1897b7ba137c5d0a2533ee41eed20115d3aeada"
 RUNTIME_KEY = f"forecast/belgrade/v1/runtime-{RUNTIME_SHA256}.zip"
 
 
